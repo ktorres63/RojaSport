@@ -4,7 +4,7 @@ import { ArrowRightIcon } from "@/components/icons";
 
 export function HeroSection() {
   return (
-    <section className="relative isolate flex min-h-[calc(100svh-4rem)] items-end overflow-hidden bg-coal text-bone md:min-h-[calc(100svh-5rem)]">
+    <section className="relative isolate -mt-[calc(4rem_+_1px)] flex min-h-svh items-end overflow-hidden bg-coal text-bone md:-mt-[calc(5rem_+_1px)]">
       <Image
         src="/images/Hero-img.png"
         alt="Atleta con camiseta de entrenamiento en un callejón industrial"

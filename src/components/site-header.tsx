@@ -30,7 +30,18 @@ export function SiteHeader() {
   const pathname = usePathname();
   const { count } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    function onScroll() {
+      setScrolled(window.scrollY > 12);
+    }
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -47,11 +58,16 @@ export function SiteHeader() {
   }, [menuOpen]);
 
   const whatsappUrl = getWhatsAppUrl(whatsappBaseMessage);
+  const overHero = pathname === "/" && !scrolled && !menuOpen;
 
   return (
     <>
 
-      <header className="sticky top-0 z-50 border-b border-bone/10 bg-coal text-bone">
+      <header
+        className={`sticky top-0 z-50 border-b text-bone transition-colors duration-300 ${
+          overHero ? "border-transparent bg-transparent" : "border-bone/10 bg-coal"
+        }`}
+      >
         <div className="shell flex h-16 items-center justify-between gap-4 md:h-20">
           <Link
             href="/"
