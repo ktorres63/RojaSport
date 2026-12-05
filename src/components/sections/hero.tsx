@@ -20,7 +20,7 @@ export function HeroSection() {
       <div className="shell relative z-10 pb-12 pt-28 md:pb-20">
         <div className="max-w-md">
           <p className="hero-rise text-[0.68rem] font-medium tracking-[0.22em] text-bone/65 uppercase">
-            (Colección Temple)
+            (YoungLA · Gymshark)
           </p>
 
           <h1 className="hero-rise hero-rise-1 mt-3 font-display text-[clamp(2rem,2.8vw,2.9rem)] leading-[0.98] tracking-[-0.01em] uppercase">

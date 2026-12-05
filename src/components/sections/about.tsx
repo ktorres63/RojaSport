@@ -40,11 +40,10 @@ export function AboutSection() {
             El cuerpo es el taller.
           </h2>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-bone/65">
-            ROJASPORT nace de una idea sencilla: la ropa deportiva tiene que
-            trabajar tan duro como tú. Elegimos telas resistentes, cortes que se
-            mueven contigo y terminaciones que no piden atención. Sin promesas
-            mágicas. Solo ropa bien hecha, lista para el siguiente
-            entrenamiento.
+            ROJASPORT es una tienda de ropa deportiva en Arequipa. Traemos
+            prendas de YoungLA y Gymshark: cortes que se mueven contigo, telas
+            que aguantan el uso y terminaciones que no piden atención. Sin
+            promesas mágicas. Solo ropa lista para el siguiente entrenamiento.
           </p>
 
           <p className="mt-8 border-l-2 border-crimson pl-5 font-display text-xl leading-snug text-bone sm:text-2xl">

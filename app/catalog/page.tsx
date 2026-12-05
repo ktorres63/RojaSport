@@ -5,7 +5,7 @@ import { products } from "@/data/products";
 export const metadata: Metadata = {
   title: "Catálogo",
   description:
-    "Explora la colección ROJASPORT: camisetas, sudaderas, chaquetas, leggings, joggers y accesorios de alta calidad. Elige talla y color; confirmamos disponibilidad y recojo en tienda por WhatsApp.",
+    "Explora los pantalones baggy, cargo y wide leg y los polos oversize de YoungLA en ROJASPORT. Elige talla y color; confirmamos disponibilidad y recojo en tienda por WhatsApp.",
 };
 
 export default function CatalogPage() {
@@ -22,9 +22,9 @@ export default function CatalogPage() {
             </h1>
             <div className="max-w-sm md:pb-1">
               <p className="text-sm leading-relaxed text-ink/60">
-                Prendas pensadas para el gimnasio, la ruta y el día a día.
-                Elige talla y color; nosotros confirmamos disponibilidad y
-                recojo en tienda por WhatsApp.
+                Pantalones y polos de YoungLA, elegidos para el gimnasio y la
+                calle. Elige talla y color; nosotros confirmamos disponibilidad
+                y recojo en tienda por WhatsApp.
               </p>
               <p className="mt-4 text-xs font-medium text-rust">
                 {products.length} prendas en el catálogo

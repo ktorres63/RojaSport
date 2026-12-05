@@ -124,7 +124,7 @@ async function ProductContent({ params }: ProductPageProps) {
     name: product.name,
     image: [`${getSiteUrl()}${product.image}`],
     description: product.description,
-    brand: { "@type": "Brand", name: "ROJASPORT" },
+    brand: { "@type": "Brand", name: product.brand },
     sku: product.id,
     url: `${getSiteUrl()}/catalog/${product.slug}`,
     offers: {
@@ -198,7 +198,7 @@ async function ProductContent({ params }: ProductPageProps) {
 
             <div className="max-w-xl">
               <p className="text-xs font-medium text-rust">
-                {categoryLabels[product.category]}
+                {product.brand} · {categoryLabels[product.category]}
               </p>
               <h1 className="mt-2 font-display text-4xl leading-[0.98] tracking-[-0.025em] sm:text-5xl">
                 {product.name}

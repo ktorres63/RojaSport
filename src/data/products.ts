@@ -1,8 +1,4 @@
-export type ProductCategory =
-  | "entrenamiento"
-  | "running"
-  | "lifestyle"
-  | "accesorios";
+export type ProductCategory = "pantalones" | "polos";
 
 export type StockStatus = "in_stock" | "low_stock" | "out_of_stock";
 
@@ -20,6 +16,7 @@ export interface Product {
   id: string;
   slug: string;
   name: string;
+  brand: string;
   category: ProductCategory;
   price: number;
   image: string;
@@ -34,10 +31,8 @@ export interface Product {
 }
 
 export const categoryLabels: Record<ProductCategory, string> = {
-  entrenamiento: "Entrenamiento",
-  running: "Running",
-  lifestyle: "Lifestyle",
-  accesorios: "Accesorios",
+  pantalones: "Pantalones",
+  polos: "Polos",
 };
 
 export const categoryFilters: Array<{
@@ -45,10 +40,8 @@ export const categoryFilters: Array<{
   label: string;
 }> = [
   { id: "all", label: "Todo" },
-  { id: "entrenamiento", label: "Entrenamiento" },
-  { id: "running", label: "Running" },
-  { id: "lifestyle", label: "Lifestyle" },
-  { id: "accesorios", label: "Accesorios" },
+  { id: "pantalones", label: "Pantalones" },
+  { id: "polos", label: "Polos" },
 ];
 
 export const collectionCards: Array<{
@@ -59,212 +52,263 @@ export const collectionCards: Array<{
   imageAlt: string;
 }> = [
   {
-    id: "entrenamiento",
-    title: "Entrenamiento",
-    description: "Fuerza, sudor y repeticiones. Prendas para el trabajo pesado.",
-    image: "/images/cat-training.jpg",
-    imageAlt: "Atleta levantando peso en un gimnasio industrial",
+    id: "pantalones",
+    title: "Pantalones",
+    description:
+      "Baggy, cargo y wide leg. Caída amplia y gráficos de gran formato.",
+    image: "/images/pantalon1.jpeg",
+    imageAlt: "Pantalón baggy negro con gráfico Spartan",
   },
   {
-    id: "running",
-    title: "Running",
-    description: "Ligereza y soporte para sumar kilómetros.",
-    image: "/images/cat-running.jpg",
-    imageAlt: "Deportista con leggings azules entrenando",
-  },
-  {
-    id: "lifestyle",
-    title: "Lifestyle",
-    description: "El mismo estándar, dentro y fuera del gimnasio.",
-    image: "/images/cat-lifestyle.jpg",
-    imageAlt: "Sudadera gris ROJASPORT vista desde la espalda",
+    id: "polos",
+    title: "Polos",
+    description:
+      "Oversize, con estampados de series y personajes que ya conoces.",
+    image: "/images/polo5.jpeg",
+    imageAlt: "Polo oversize negro con estampado en la espalda",
   },
 ];
 
+const careNote: ProductSpec = {
+  label: "Cuidado",
+  value: "Lavar en frío, secar a la sombra",
+};
+
 export const products: Product[] = [
   {
-    id: "camiseta-nucleo",
-    slug: "camiseta-nucleo",
-    name: "Camiseta Núcleo",
-    category: "entrenamiento",
-    price: 24.9,
-    image: "/images/p-camiseta.jpg",
-    imageAlt: "Camiseta blanca de entrenamiento ROJASPORT Núcleo",
+    id: "pantalon-spartan-baggy",
+    slug: "pantalon-spartan-baggy",
+    name: "Pantalón Spartan Baggy",
+    brand: "YoungLA",
+    category: "pantalones",
+    price: 185,
+    image: "/images/pantalon1.jpeg",
+    imageAlt:
+      "Pantalón baggy negro con estampado gótico YoungLA y gráfico Spartan en rojo",
     description:
-      "Camiseta de corte regular en algodón peinado de alto gramaje. Cuello reforzado y caída limpia para entrenar o salir sin cambiarte.",
+      "Pantalón baggy con cintura elástica y cordón. Estampado gótico de YoungLA y gráfico Spartan en rojo sobre negro desgastado, con caída amplia hasta el suelo.",
     sizes: ["S", "M", "L", "XL", "XXL"],
-    colors: [
-      { name: "Blanco", hex: "#f5f3f0" },
-      { name: "Negro", hex: "#171515" },
-      { name: "Piedra", hex: "#a8a29e" },
-    ],
+    colors: [{ name: "Negro", hex: "#171515" }],
     stock: "in_stock",
     tag: "Nuevo",
     featured: true,
     specs: [
-      { label: "Tejido", value: "Algodón peinado, 240 g/m²" },
-      { label: "Corte", value: "Regular" },
-      { label: "Cuidado", value: "Lavar en frío, secar a la sombra" },
+      { label: "Marca", value: "YoungLA" },
+      { label: "Corte", value: "Baggy" },
+      careNote,
     ],
   },
   {
-    id: "sudadera-forge",
-    slug: "sudadera-forge",
-    name: "Sudadera Forge",
-    category: "entrenamiento",
-    price: 49.9,
-    image: "/images/p-sudadera.jpg",
-    imageAlt: "Sudadera color hueso ROJASPORT Forge sobre fondo claro",
+    id: "pantalon-cargo-washed",
+    slug: "pantalon-cargo-washed",
+    name: "Pantalón Cargo Washed",
+    brand: "YoungLA",
+    category: "pantalones",
+    price: 185,
+    image: "/images/pantalon2.jpeg",
+    imageAlt:
+      "Pantalón cargo washed negro con bolsillos laterales y logo bordado",
     description:
-      "Sudadera de cuello redondo en felpa perchada. Cuerpo amplio, puños y cintura elásticos. Abrigo sin peso extra para los días de descanso activo.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: [
-      { name: "Hueso", hex: "#f5f3f0" },
-      { name: "Negro", hex: "#171515" },
+      "Pantalón cargo en negro washed con bolsillos de fuelle y solapa, detalles bordados del logo y bajo ancho. Cintura elástica para un calce cómodo.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    colors: [{ name: "Negro", hex: "#171515" }],
+    stock: "in_stock",
+    specs: [
+      { label: "Marca", value: "YoungLA" },
+      { label: "Corte", value: "Cargo" },
+      careNote,
     ],
+  },
+  {
+    id: "pantalon-attack-on-titan",
+    slug: "pantalon-attack-on-titan",
+    name: "Pantalón Attack on Titan",
+    brand: "YoungLA",
+    category: "pantalones",
+    price: 185,
+    image: "/images/pantoalon3.jpeg",
+    imageAlt:
+      "Pantalón negro de caída amplia con estampado Attack on Titan y Levi",
+    description:
+      "Pantalón negro de caída amplia con estampado de Attack on Titan y el gráfico de Levi en la pierna. Cintura elástica con cordón y bolsillos laterales.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    colors: [{ name: "Negro", hex: "#171515" }],
+    stock: "in_stock",
+    tag: "Nuevo",
+    specs: [
+      { label: "Marca", value: "YoungLA" },
+      { label: "Corte", value: "Wide leg" },
+      careNote,
+    ],
+  },
+  {
+    id: "pantalon-spartan-wash",
+    slug: "pantalon-spartan-wash",
+    name: "Pantalón Spartan Wash",
+    brand: "YoungLA",
+    category: "pantalones",
+    price: 185,
+    image: "/images/pantalon4.jpeg",
+    imageAlt:
+      "Pantalón negro desgastado con gráfico Spartan y estrellas en la pierna",
+    description:
+      "Pantalón de caída amplia en negro desgastado, con gráfico Spartan y estrellas en la pierna. Cintura elástica y bolsillos laterales.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    colors: [{ name: "Negro", hex: "#171515" }],
+    stock: "in_stock",
+    specs: [
+      { label: "Marca", value: "YoungLA" },
+      { label: "Corte", value: "Wide leg" },
+      careNote,
+    ],
+  },
+  {
+    id: "pantalon-wide-leg-washed",
+    slug: "pantalon-wide-leg-washed",
+    name: "Pantalón Wide Leg Washed",
+    brand: "YoungLA",
+    category: "pantalones",
+    price: 245,
+    image: "/images/pantalon5.jpeg",
+    imageAlt:
+      "Pantalón wide leg washed negro con logo YoungLA y bajo deshilachado",
+    description:
+      "Pantalón wide leg washed con logo YoungLA y murciélago bordado. Cintura elástica con cordón y bajo deshilachado para una caída relajada.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    colors: [{ name: "Negro", hex: "#171515" }],
+    stock: "in_stock",
+    specs: [
+      { label: "Marca", value: "YoungLA" },
+      { label: "Corte", value: "Wide leg" },
+      careNote,
+    ],
+  },
+  {
+    id: "pantalon-camo-wide-leg",
+    slug: "pantalon-camo-wide-leg",
+    name: "Pantalón Camo Wide Leg",
+    brand: "YoungLA",
+    category: "pantalones",
+    price: 185,
+    image: "/images/pantalon6.jpeg",
+    imageAlt:
+      "Pantalón wide leg con estampado camo en tonos tierra y logo YoungLA",
+    description:
+      "Pantalón wide leg con estampado camo en tonos tierra y logo YoungLA en la pierna. Cintura elástica y caída amplia.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    colors: [{ name: "Camo", hex: "#6b4a2b" }],
     stock: "in_stock",
     tag: "Nuevo",
     featured: true,
     specs: [
-      { label: "Tejido", value: "Felpa de algodón, 340 g/m²" },
+      { label: "Marca", value: "YoungLA" },
+      { label: "Corte", value: "Wide leg" },
+      careNote,
+    ],
+  },
+  {
+    id: "polo-vegeta-oversize",
+    slug: "polo-vegeta-oversize",
+    name: "Polo Vegeta Oversize",
+    brand: "YoungLA",
+    category: "polos",
+    price: 90,
+    image: "/images/polo1.jpeg",
+    imageAlt: "Polo oversize negro con estampado de Vegeta y acabado nebular",
+    description:
+      "Polo oversize negro con estampado de Vegeta, acabado nebular en tonos vino y gráficos en las mangas. Cuello redondo y caída amplia.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    colors: [{ name: "Negro", hex: "#171515" }],
+    stock: "in_stock",
+    tag: "Nuevo",
+    featured: true,
+    specs: [
+      { label: "Marca", value: "YoungLA" },
       { label: "Corte", value: "Oversize" },
-      { label: "Cuidado", value: "Lavar del revés en frío" },
+      careNote,
     ],
   },
   {
-    id: "chaqueta-temple",
-    slug: "chaqueta-temple",
-    name: "Chaqueta Temple",
-    category: "lifestyle",
-    price: 79.9,
-    image: "/images/p-chaqueta.jpg",
-    imageAlt: "Chaqueta bomber color óxido ROJASPORT Temple",
+    id: "polo-superman-oversize",
+    slug: "polo-superman-oversize",
+    name: "Polo Superman Oversize",
+    brand: "YoungLA",
+    category: "polos",
+    price: 90,
+    image: "/images/polo2.jpeg",
+    imageAlt: "Polo oversize negro con estampado de Superman en la espalda",
     description:
-      "Bomber ligera en nylon técnico con forro interior. Cierre metálico, bolsillos laterales y puños elásticos. La capa que resuelve media temporada.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: [
-      { name: "Óxido", hex: "#8a452b" },
-      { name: "Negro", hex: "#171515" },
-    ],
+      "Polo oversize negro con estampado de Superman en la espalda y el logo en el pecho. Cuello redondo y caída amplia.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    colors: [{ name: "Negro", hex: "#171515" }],
     stock: "in_stock",
-    tag: "Edición limitada",
+    specs: [
+      { label: "Marca", value: "YoungLA" },
+      { label: "Corte", value: "Oversize" },
+      careNote,
+    ],
+  },
+  {
+    id: "polo-homelander-oversize",
+    slug: "polo-homelander-oversize",
+    name: "Polo Homelander Oversize",
+    brand: "YoungLA",
+    category: "polos",
+    price: 90,
+    image: "/images/polo3.jpeg",
+    imageAlt: "Polo oversize negro con estampado de Homelander de The Boys",
+    description:
+      "Polo oversize negro con estampado de Homelander y gráficos de The Boys en el frente y la espalda. Cuello redondo y caída amplia.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    colors: [{ name: "Negro", hex: "#171515" }],
+    stock: "in_stock",
+    tag: "Nuevo",
     featured: true,
     specs: [
-      { label: "Tejido", value: "Nylon técnico con forro" },
-      { label: "Corte", value: "Regular" },
-      { label: "Cuidado", value: "Lavado en frío, no usar secadora" },
+      { label: "Marca", value: "YoungLA" },
+      { label: "Corte", value: "Oversize" },
+      careNote,
     ],
   },
   {
-    id: "gorra-forge",
-    slug: "gorra-forge",
-    name: "Gorra Forge",
-    category: "accesorios",
-    price: 19.9,
-    image: "/images/p-gorra.jpg",
-    imageAlt: "Gorra blanca ROJASPORT Forge",
+    id: "polo-dragon-oversize",
+    slug: "polo-dragon-oversize",
+    name: "Polo Dragon Oversize",
+    brand: "YoungLA",
+    category: "polos",
+    price: 90,
+    image: "/images/polo4.jpeg",
+    imageAlt:
+      "Polo oversize negro con dragones dorados y calavera en la espalda",
     description:
-      "Gorra de cinco paneles con malla trasera y cierre ajustable. Estructura firme, visera curva y perfil bajo. Para el sol de la ruta o el viaje.",
-    sizes: ["Única"],
-    colors: [
-      { name: "Hueso", hex: "#f5f3f0" },
-      { name: "Negro", hex: "#171515" },
-    ],
+      "Polo oversize negro con dragones dorados y una calavera en la espalda, impresión de gran formato. Cuello redondo y caída amplia.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    colors: [{ name: "Negro", hex: "#171515" }],
     stock: "in_stock",
     specs: [
-      { label: "Tejido", value: "Sarga de algodón y malla" },
-      { label: "Talla", value: "Única ajustable" },
-      { label: "Cuidado", value: "Lavar a mano" },
+      { label: "Marca", value: "YoungLA" },
+      { label: "Corte", value: "Oversize" },
+      careNote,
     ],
   },
   {
-    id: "jogger-pulso",
-    slug: "jogger-pulso",
-    name: "Jogger Pulso",
-    category: "lifestyle",
-    price: 44.9,
-    image: "/images/p-leggings-pulso.jpg",
-    imageAlt: "Jogger azul acero ROJASPORT Pulso, detalle del bolsillo",
+    id: "polo-terminator-oversize",
+    slug: "polo-terminator-oversize",
+    name: "Polo Terminator Oversize",
+    brand: "YoungLA",
+    category: "polos",
+    price: 90,
+    image: "/images/polo5.jpeg",
+    imageAlt: "Polo oversize negro con retrato de Terminator en la espalda",
     description:
-      "Jogger de felpa ligera con cintura elástica y bolsillos laterales. Caída relajada y puños suaves para antes y después de entrenar.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: [
-      { name: "Azul acero", hex: "#4d6f78" },
-      { name: "Negro", hex: "#171515" },
-    ],
+      "Polo oversize negro con retrato de Terminator en la espalda y tipografía roja. Cuello redondo y caída amplia.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    colors: [{ name: "Negro", hex: "#171515" }],
     stock: "in_stock",
     specs: [
-      { label: "Tejido", value: "Felpa de algodón, 300 g/m²" },
-      { label: "Corte", value: "Relajado" },
-      { label: "Cuidado", value: "Lavar en frío" },
-    ],
-  },
-  {
-    id: "leggings-ascenso",
-    slug: "leggings-ascenso",
-    name: "Leggings Ascenso",
-    category: "running",
-    price: 39.9,
-    image: "/images/p-leggings-ascenso.jpg",
-    imageAlt: "Leggings petróleo ROJASPORT Ascenso en modelo",
-    description:
-      "Leggings de compresión media con tiro alto y cintura ancha. Tejido elástico que no transparenta y costuras planas para el movimiento.",
-    sizes: ["XS", "S", "M", "L", "XL"],
-    colors: [
-      { name: "Petróleo", hex: "#146b7c" },
-      { name: "Negro", hex: "#171515" },
-    ],
-    stock: "in_stock",
-    featured: true,
-    specs: [
-      { label: "Tejido", value: "Poliamida y elastano" },
-      { label: "Soporte", value: "Compresión media" },
-      { label: "Cuidado", value: "Lavar en frío, no usar suavizante" },
-    ],
-  },
-  {
-    id: "leggings-brasa",
-    slug: "leggings-brasa",
-    name: "Leggings Brasa",
-    category: "entrenamiento",
-    price: 39.9,
-    image: "/images/p-leggings-brasa.jpg",
-    imageAlt: "Leggings brasa ROJASPORT Brasa en modelo",
-    description:
-      "Leggings de entrenamiento en tejido de secado rápido. Tiro alto, franja de soporte y bolsillo interior oculto para la llave o el celular.",
-    sizes: ["XS", "S", "M", "L", "XL"],
-    colors: [
-      { name: "Brasa", hex: "#c2410c" },
-      { name: "Negro", hex: "#171515" },
-    ],
-    stock: "low_stock",
-    tag: "Últimas unidades",
-    specs: [
-      { label: "Tejido", value: "Poliamida y elastano" },
-      { label: "Soporte", value: "Compresión alta" },
-      { label: "Cuidado", value: "Lavar en frío" },
-    ],
-  },
-  {
-    id: "pantalon-taller",
-    slug: "pantalon-taller",
-    name: "Pantalón Taller",
-    category: "lifestyle",
-    price: 54.9,
-    image: "/images/p-jogger.jpg",
-    imageAlt: "Pantalón cargo oliva ROJASPORT Taller en modelo",
-    description:
-      "Pantalón cargo de entrenamiento con cintura ajustable, rodilla articulada y bolsillos funcionales. Resistente, cómodo y listo para todo.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: [
-      { name: "Oliva", hex: "#4b5320" },
-      { name: "Negro", hex: "#171515" },
-    ],
-    stock: "out_of_stock",
-    specs: [
-      { label: "Tejido", value: "Ripstop de algodón" },
-      { label: "Corte", value: "Relajado" },
-      { label: "Cuidado", value: "Lavar en frío" },
+      { label: "Marca", value: "YoungLA" },
+      { label: "Corte", value: "Oversize" },
+      careNote,
     ],
   },
 ];

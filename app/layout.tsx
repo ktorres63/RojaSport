@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     template: "%s — ROJASPORT",
   },
   description:
-    "Ropa deportiva de alta calidad para entrenar en serio. Prendas resistentes, cortes funcionales y compra asistida por WhatsApp con recojo en tienda en Arequipa.",
+    "Ropa deportiva de YoungLA y Gymshark en Arequipa. Prendas para entrenar en serio, compra asistida por WhatsApp y recojo en tienda.",
   applicationName: "ROJASPORT",
   keywords: [
     "ropa deportiva",
@@ -37,8 +37,10 @@ export const metadata: Metadata = {
     "Perú",
     "Arequipa",
     "ROJASPORT",
-    "leggings",
-    "sudaderas",
+    "YoungLA",
+    "Gymshark",
+    "pantalones",
+    "polos",
     "entrenamiento",
   ],
   openGraph: {
@@ -47,7 +49,7 @@ export const metadata: Metadata = {
     siteName: "ROJASPORT",
     title: "ROJASPORT — Ropa deportiva de alta calidad",
     description:
-      "Ropa deportiva de alta calidad para entrenar en serio. Compra asistida por WhatsApp y recojo en tienda en Arequipa.",
+      "Ropa de YoungLA y Gymshark en Arequipa. Compra asistida por WhatsApp y recojo en tienda.",
     images: [
       {
         url: "/images/logo-sign.jpg",
@@ -61,7 +63,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "ROJASPORT — Ropa deportiva de alta calidad",
     description:
-      "Ropa deportiva de alta calidad para entrenar en serio. Compra asistida por WhatsApp.",
+      "Ropa de YoungLA y Gymshark en Arequipa. Compra asistida por WhatsApp.",
     images: ["/images/logo-sign.jpg"],
   },
 };

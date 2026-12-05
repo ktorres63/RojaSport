@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { categoryLabels, type Product } from "@/data/products";
+import { type Product } from "@/data/products";
 import { formatPrice } from "@/lib/format";
 
 function sizeRange(sizes: string[]): string {
@@ -48,7 +48,7 @@ export function ProductCard({ product }: { product: Product }) {
 
       <div className="pt-4">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-xs text-rust">{categoryLabels[product.category]}</p>
+          <p className="text-xs text-rust">{product.brand}</p>
           <p className="shrink-0 text-sm font-semibold tabular-nums">
             {formatPrice(product.price)}
           </p>

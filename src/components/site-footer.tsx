@@ -27,13 +27,13 @@ export function SiteFooter() {
           <div>
             <p className="label label-light">ROJASPORT</p>
             <h2 className="mt-5 max-w-2xl font-display text-3xl leading-[1.05] sm:text-4xl lg:text-5xl">
-              Ropa de alta calidad, hecha para el esfuerzo.
+              YoungLA y Gymshark, listas para el esfuerzo.
             </h2>
           </div>
           <div className="flex flex-col items-start gap-5 md:items-end">
             <p className="max-w-sm text-sm leading-relaxed text-bone/60 md:text-right">
-              Prendas resistentes y funcionales para el gimnasio, la ruta y el
-              día a día. Elegimos cada detalle para que dure.
+              Prendas de YoungLA y Gymshark para el gimnasio, la ruta y el día a
+              día. Seleccionamos cada pieza para que dure.
             </p>
             <Link href="/catalog" className="btn btn-primary">
               Ver catálogo
@@ -51,8 +51,8 @@ export function SiteFooter() {
               ROJASPORT
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-bone/70">
-              Ropa deportiva de alta calidad. Diseñada para acompañar el
-              movimiento, no para estorbarlo.
+              Tienda de ropa deportiva en Arequipa. YoungLA y Gymshark para
+              acompañar el movimiento, no para estorbarlo.
             </p>
             <p className="mt-5 text-xs font-medium text-bone/60">
               Arequipa, Perú

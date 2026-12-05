@@ -22,67 +22,42 @@ export function CollectionsSection() {
             </h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-ink/60 md:pb-1 md:text-right">
-            Tres frentes, la misma exigencia. Encuentra la prenda que acompaña
-            tu forma de entrenar.
+            Dos frentes: la caída amplia de los pantalones y los polos
+            oversize. Todo de YoungLA.
           </p>
         </div>
 
-        <div className="mt-10 grid gap-4 lg:grid-cols-12 lg:grid-rows-2">
-          {collectionCards.map((collection, index) => {
-            const isMain = index === 0;
+        <div className="mt-10 grid gap-4 md:grid-cols-2">
+          {collectionCards.map((collection) => (
+            <Link
+              key={collection.id}
+              href="/catalog"
+              className="group relative isolate flex min-h-[24rem] overflow-hidden bg-coal text-bone focus-visible:outline-offset-4 md:min-h-[30rem]"
+            >
+              <Image
+                src={collection.image}
+                alt={collection.imageAlt}
+                fill
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent" />
 
-            return (
-              <Link
-                key={collection.id}
-                href="/catalog"
-                className={`group relative isolate flex overflow-hidden bg-coal text-bone focus-visible:outline-offset-4 ${
-                  isMain
-                    ? "min-h-[24rem] lg:col-span-7 lg:row-span-2 lg:min-h-[36rem]"
-                    : "min-h-[15rem] lg:col-span-5 lg:min-h-0"
-                }`}
-              >
-                <Image
-                  src={collection.image}
-                  alt={collection.imageAlt}
-                  fill
-                  sizes={
-                    isMain
-                      ? "(min-width: 1024px) 58vw, 100vw"
-                      : "(min-width: 1024px) 42vw, 100vw"
-                  }
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent" />
-
-                <div className="relative z-10 mt-auto flex w-full flex-col gap-3 p-5 sm:p-6">
-                  <div>
-                    <p className="text-xs font-medium text-bone/65">
-                      {collection.id === "entrenamiento"
-                        ? "Fuerza y acondicionamiento"
-                        : collection.id === "running"
-                          ? "Ruta y resistencia"
-                          : "Fuera del gimnasio"}
-                    </p>
-                    <h3
-                      className={`mt-1 font-display leading-none tracking-tight ${
-                        isMain ? "text-4xl sm:text-5xl" : "text-3xl"
-                      }`}
-                    >
-                      {collection.title}
-                    </h3>
-                  </div>
-                  <div className="flex items-end justify-between gap-4">
-                    <p className="max-w-xs text-sm leading-snug text-bone/70">
-                      {collection.description}
-                    </p>
-                    <span className="grid size-10 shrink-0 place-items-center border border-bone/30 transition-colors group-hover:border-bone group-hover:bg-bone group-hover:text-ink">
-                      <ArrowRightIcon className="size-4" />
-                    </span>
-                  </div>
+              <div className="relative z-10 mt-auto flex w-full flex-col gap-3 p-5 sm:p-6">
+                <h3 className="font-display text-4xl leading-none tracking-tight sm:text-5xl">
+                  {collection.title}
+                </h3>
+                <div className="flex items-end justify-between gap-4">
+                  <p className="max-w-xs text-sm leading-snug text-bone/70">
+                    {collection.description}
+                  </p>
+                  <span className="grid size-10 shrink-0 place-items-center border border-bone/30 transition-colors group-hover:border-bone group-hover:bg-bone group-hover:text-ink">
+                    <ArrowRightIcon className="size-4" />
+                  </span>
                 </div>
-              </Link>
-            );
-          })}
+              </div>
+            </Link>
+          ))}
         </div>
       </div>
     </section>
