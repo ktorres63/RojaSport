@@ -1,6 +1,6 @@
 import { formatPrice } from "@/lib/format";
 
-const FALLBACK_NUMBER = "593999999999";
+const FALLBACK_NUMBER = "51914013458";
 const STORE_NAME = "ROJASPORT";
 
 function getWhatsAppNumber(): string {

@@ -29,7 +29,7 @@ pnpm build               # producción
 Crea `.env.local` a partir de `.env.example`:
 
 ```bash
-NEXT_PUBLIC_WHATSAPP_NUMBER=593999999999
+NEXT_PUBLIC_WHATSAPP_NUMBER=51914013458
 NEXT_PUBLIC_SITE_URL=https://rojasport.ec
 ```
 
